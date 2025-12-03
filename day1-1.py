@@ -15,19 +15,25 @@ zero_counter = 0
 print(lines[0:10])
 
 for line in lines:
+
+    line = line.strip().upper()
+
     if len(line) == 0:
         continue
 
     if line[0] == 'R':
-        pointer += int(line[1:2])
+        pointer += int(line[1:])
+    elif line[0] == 'L':
+        pointer -= int(line[1:])
     else:
-        pointer -= int(line[1:2])
+        continue
 
-    if pointer == 0:
-        zero_counter += 1
 
     if pointer > 99 or pointer < 0:
         pointer = pointer % 100
+
+    if pointer == 0:
+        zero_counter += 1
 
 password = zero_counter
 
